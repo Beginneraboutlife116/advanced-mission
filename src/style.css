@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-gray-100/95;
+}
+
+h2 {
+  @apply text-2xl/7 font-medium;
+}
+
+h5 {
+  @apply text-xl/6 font-medium;
+}
+
+h6 {
+  @apply text-base/5 font-medium;
+}
+
+.toast {
+  @apply min-w-xs text-sm pointer-events-auto bg-clip-padding shadow-lg rounded-md;
+}
+
+.toast-body {
+  @apply p-3 wrap-break-word;
+}
+
+.card {
+  @apply relative flex flex-col min-w-0 wrap-break-word bg-white bg-clip-border border border-black/12.5 rounded-sm;
+}
+
+.card-img-top {
+  @apply h-37.5 object-cover;
+}
+
+.card-body {
+  @apply flex-auto p-4;
+}
+
+.btn {
+  @apply inline-block text-base/6 border-1 py-1.5 px-3 rounded-sm cursor-pointer;
+}
+
+.btn-sm {
+  @apply px-2 py-1 text-sm/5;
+}
+
+.list-group {
+  @apply flex flex-col rounded-sm;
+}
+
+.list-group-item {
+  @apply text-neutral-800 px-4 py-2 bg-white border-1 border-black/12.5;
+}
+
+.list-group-item:first-child {
+  @apply rounded-t-sm;
+}
+
+.list-group-item:last-child {
+  @apply rounded-b-sm;
+}
