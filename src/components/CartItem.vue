@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref } from 'vue';
+import { useToastStore, ToastType } from '../stores/toast';
 
 export type CartItemType = {
 	id: number;
@@ -11,6 +12,8 @@ export type CartItemType = {
 const { id, name, price, quantity } = defineProps<CartItemType>();
 const emit = defineEmits(['remove-from-cart']);
 
+const { showAction } = useToastStore();
+
 const isRemoving = ref(false);
 
 const removeFromCart = (id: number) => {
@@ -19,6 +22,10 @@ const removeFromCart = (id: number) => {
 	setTimeout(() => {
 		emit('remove-from-cart', id);
 		isRemoving.value = false;
+		showAction({
+			message: `${name} 已從購物車移除`,
+			type: ToastType.SUCCESS,
+		});
 	}, 250);
 };
 </script>
