@@ -72,7 +72,7 @@ onMounted(() => {
 			<div>
 				<h2 class="mb-4">商品列表</h2>
 				<div class="grid md:grid-cols-3 mb-4 gap-4 justify-between">
-					<template v-for="({ id, name, image, features, price }) in products" :key="id">
+					<template v-for="{ id, name, image, features, price } in products" :key="id">
 						<ProductCard
 							:id="id"
 							:name="name"
@@ -87,7 +87,11 @@ onMounted(() => {
 
 			<div>
 				<h2 class="mb-4">購物車</h2>
-				<ul class="list-group mb-4" v-for="({ id, name, price, quantity }) in cartItems" :key="id">
+				<ul
+					class="list-group mb-4"
+					v-for="{ id, name, price, quantity } in cartItems"
+					:key="id"
+				>
 					<CartItem
 						:id="id"
 						:name="name"
