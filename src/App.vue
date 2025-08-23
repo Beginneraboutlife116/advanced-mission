@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, provide, onMounted } from 'vue';
 
 import ToastComponent from './components/ToastComponent.vue';
 import ProductCard, { type ProductCardType } from './components/ProductCard.vue';
 import CartItem, { type CartItemType } from './components/CartItem.vue';
 
+type Toast = {
+	id: number;
+	message: string;
+};
+
 const products = ref<ProductCardType[]>([]);
 const cartItems = ref<CartItemType[]>([]);
+const toasts = ref<Toast[]>([]);
 
 const addToCart = (item: CartItemType) => {
 	const existingItem = cartItems.value.find((i) => i.id === item.id);
@@ -24,6 +30,23 @@ const addToCart = (item: CartItemType) => {
 const removeFromCart = (id: number) => {
 	cartItems.value = cartItems.value.filter((item) => item.id !== id);
 };
+
+const addToToasts = (message: string): void => {
+	const id = Date.now();
+	toasts.value.push({ id, message });
+
+	setTimeout(() => {
+		toasts.value = toasts.value.filter((toast) => toast.id !== id);
+	}, 10000);
+};
+
+const cancelToast = (id: number): void => {
+	toasts.value = toasts.value.filter((toast) => toast.id !== id);
+};
+
+provide('toasts', toasts);
+provide('addToToasts', addToToasts);
+provide('cancelToast', cancelToast);
 
 onMounted(() => {
 	products.value = [

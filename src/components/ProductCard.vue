@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useToastStore, ToastType } from '../stores/toast';
+import { ref, inject } from 'vue';
 
 export type ProductCardType = {
 	id: number;
@@ -13,7 +12,7 @@ export type ProductCardType = {
 const { id, name, image, features, price } = defineProps<ProductCardType>();
 const emit = defineEmits(['add-to-cart']);
 
-const { showAction } = useToastStore();
+const addToToasts = inject<(message: string) => void>('addToToasts');
 
 const isAdding = ref(false);
 
@@ -23,10 +22,10 @@ const addToCart = () => {
 	setTimeout(() => {
 		emit('add-to-cart', { id, name, price });
 		isAdding.value = false;
-		showAction({
-			message: `${name} 已加入購物車`,
-			type: ToastType.SUCCESS,
-		});
+
+		if (addToToasts) {
+			addToToasts(`${name} 已加入購物車`);
+		}
 	}, 250);
 };
 </script>
