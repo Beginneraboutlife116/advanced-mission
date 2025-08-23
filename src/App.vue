@@ -37,7 +37,7 @@ const addToToasts = (message: string): void => {
 
 	setTimeout(() => {
 		toasts.value = toasts.value.filter((toast) => toast.id !== id);
-	}, 10000);
+	}, 3000);
 };
 
 const cancelToast = (id: number): void => {
